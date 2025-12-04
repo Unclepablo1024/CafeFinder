@@ -14,6 +14,8 @@ import java.util.Map;
 import java.util.HashMap;
 
 @Service
+// Note: This service is kept for potential future use but is no longer called to fetch new cafes
+// All cafe data now comes from the database only
 public class GooglePlacesService {
 
     @Value("${google.places.api.key:}")
