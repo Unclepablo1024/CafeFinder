@@ -11,20 +11,17 @@ import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class CafeService {
     private final CafeRepo cafeRepo;
     private final ReviewRepo reviewRepo;
     private final MongoTemplate mongoTemplate;
-    private final GooglePlacesService googlePlacesService;
 
-    public CafeService(CafeRepo cafeRepo, ReviewRepo reviewRepo, MongoTemplate mongoTemplate, GooglePlacesService googlePlacesService){
+    public CafeService(CafeRepo cafeRepo, ReviewRepo reviewRepo, MongoTemplate mongoTemplate){
         this.cafeRepo = cafeRepo;
         this.reviewRepo = reviewRepo;
         this.mongoTemplate = mongoTemplate;
-        this.googlePlacesService = googlePlacesService;
     }
 
     public List<Cafe> search(String q){
@@ -36,10 +33,10 @@ public class CafeService {
                                        Boolean wifi, Boolean seating, Boolean workFriendly,
                                        String priceRange, Double minRating) {
 
-        // Always use database as primary source - no Google Places API calls during search
+        // Always use database as primary source - no Google Places API calls
         List<Cafe> results = performDatabaseSearch(q, city, lat, lng, radius, wifi, seating, workFriendly, priceRange, minRating);
 
-        // Return database results only - Google Places API is only used during initial seeding
+        // Return database results only - all cafes come from the database
         return results != null ? results : new ArrayList<>();
     }
 
