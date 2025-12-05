@@ -35,7 +35,8 @@ public class SeedData {
                 List<User> adminUsers = SeedDataHelper.createAdminUsers(encoder);
                 int createdCount = 0;
                 for (User admin : adminUsers) {
-                    if (!users.findByUsername(admin.getUsername()).isPresent()) {
+                    // Use existsByUsername to avoid issues with duplicate usernames
+                    if (!users.existsByUsername(admin.getUsername())) {
                         users.save(admin);
                         createdCount++;
                         System.out.println("Created admin account: " + admin.getUsername());
