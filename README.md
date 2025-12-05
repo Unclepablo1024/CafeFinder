@@ -155,9 +155,9 @@ The application creates sample data on first run. You can use these demo account
 
 - **Username:** `coffeelover` / **Password:** `password123`
 - **Username:** `atlantalocal` / **Password:** `password123`
-- **Username:** `admin` / **Password:** `admin123`
-- **Username:** `admin2` / **Password:** `Admin2024!`
-- **Username:** `admin3` / **Password:** `SecurePass123!`
+- **Username:** `admin1` / **Password:** `admin123`
+- **Username:** `admin2` / **Password:** `admin123`
+- **Username:** `admin3` / **Password:** `admin123`
 ## Architecture
 
 ### Frontend (React 18)
@@ -268,8 +268,3 @@ The application is built with modularity in mind. You can:
 - Check backend logs for errors
 - Verify database connection
 - Check that seed data was created (check backend startup logs)
-- Try accessing http://localhost:8082/api/cafes/public/search directly
-
-## License
-
-[Add your license here]
